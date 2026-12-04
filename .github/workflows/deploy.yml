@@ -1,0 +1,104 @@
+# Builds the task-manager app and deploys it to GitHub Pages.
+#
+# Two app layouts are supported, so the pipeline keeps working no matter
+# which frontend shape is checked in:
+#   1. React app in `frontend/` (Vite) — built with pnpm, `frontend/dist`
+#      is published. This is the canonical layout; the React UI consumes the
+#      backend data layer in `src/lib/tasks`.
+#   2. Static site at the repository root — published as-is (sources,
+#      tests, CI config and VCS metadata are excluded).
+#
+# Deployments are triggered automatically on pushes to `main` and can also
+# be run manually from any branch via `workflow_dispatch` (preview deploys).
+name: Build and Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: only what the Pages flow needs.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        if: hashFiles('frontend/package.json') != ''
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node
+        if: hashFiles('frontend/package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install frontend dependencies
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
+
+      - name: Build React frontend
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: pnpm run build
+
+      - name: Stage site from Vite build output
+        if: hashFiles('frontend/dist/index.html') != ''
+        run: cp -r frontend/dist _site
+
+      - name: Stage site from repository root (static fallback)
+        if: hashFiles('frontend/dist/index.html') == ''
+        run: |
+          mkdir -p _site
+          # Publish the tracked files that belong to the static app,
+          # skipping sources, tests, CI config and VCS metadata.
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              src/*|tests/*|frontend/*|.github/*|.git*|package*.json|*config.*) continue ;;
+            esac
+            mkdir -p "_site/$(dirname "$file")"
+            cp "$file" "_site/$file"
+          done < <(git ls-files -z)
+          # Static hosting directives (Cloudflare/Netlify style) may live
+          # at the root and must reach the site root.
+          for extra in _headers _redirects; do
+            [ -f "$extra" ] && cp "$extra" "_site/$extra"
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

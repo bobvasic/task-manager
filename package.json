@@ -1,0 +1,16 @@
+{
+  "name": "task-manager-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated test suite (unit + integration) for the task-manager single-page app.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "test:unit": "node --test tests/unit/",
+    "test:integration": "node --test tests/integration/",
+    "test:watch": "node --test --watch tests/"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

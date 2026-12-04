@@ -103,10 +103,26 @@ Suggested REST contract (match it or adapt the HTTP repository accordingly):
 
 ### Deployment note
 
-The repository root `index.html` is the legacy vanilla app. Production should
-serve this React app instead: static-host `frontend/dist/`, or have the
-backend serve it (SPA fallback to `index.html`). `vite preview` serves the
-build for local verification.
+**Live site: https://task-manager-8dk.pages.dev** (Cloudflare Pages,
+project `task-manager`, direct-upload deploy of `frontend/dist`).
+
+Deploy from a machine with Cloudflare credentials (config lives in
+`wrangler.jsonc`):
+
+```bash
+pnpm build
+pnpm exec wrangler pages deploy --branch main
+```
+
+CI/CD: `.github/workflows/deploy-frontend.yml` builds + lints on every
+push/PR touching `frontend/`, and automatically deploys to Cloudflare Pages
+on pushes to `main` (secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+
+The repository root `index.html` is the legacy vanilla app. Production serves
+this React app instead; the Vite build uses a relative base (`./`), so the
+bundle also works under any sub-path or preview domain, and the backend can
+serve `frontend/dist` with an SPA fallback to `index.html` if preferred.
+`vite preview` serves the build for local verification.
 
 ## Notes for the other agents
 

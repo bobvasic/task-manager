@@ -1,0 +1,9 @@
+{
+  // Cloudflare Pages project for the task-manager frontend.
+  // Live site: https://task-manager-8dk.pages.dev
+  // Deploy: `pnpm build && pnpm exec wrangler pages deploy`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "task-manager",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-04"
+}

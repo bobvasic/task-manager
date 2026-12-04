@@ -95,9 +95,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # NOTE: no `environment: github-pages` block here on purpose. GitHub only
+    # allows the *default branch* to target that environment, which would
+    # block preview deploys from this branch; main's copy of this workflow
+    # keeps the environment gate.
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

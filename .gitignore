@@ -7,5 +7,10 @@
 .env.*
 !.env.example
 
-# Merge this file with the JS scaffold's ignore rules (node_modules,
-# dist, logs, editor files) rather than replacing them.
+# ===== Dependencies & build output =====
+node_modules/
+coverage/
+dist/
+build/
+*.log
+.DS_Store

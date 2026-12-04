@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Task Manager</title>
   <meta name="description" content="A minimal single-page task manager." />
+  <!--
+    Security baseline (see SECURITY_NOTES.md §4). This policy assumes the app
+    stays self-contained: no inline <script>/<style>, no event-handler
+    attributes (onclick=...), no inline style="" attributes, no remote
+    origins, no network calls. If any of that changes, update this tag and
+    _headers together. frame-ancestors and form-action cannot be expressed in
+    a <meta> CSP (browsers ignore them here); the full policy lives in
+    _headers for hosts that support it (Netlify, Cloudflare Pages). This meta
+    tag is the enforcement point on hosts that ignore _headers, e.g. GitHub
+    Pages.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+  />
+  <meta name="referrer" content="no-referrer" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>

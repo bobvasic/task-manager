@@ -1,0 +1,28 @@
+# ===== Secrets & local environment =====
+# The app needs no credentials today; these patterns make sure secret files
+# can never be committed if a build step or backend is added later.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_rsa.pub
+*.local
+
+# ===== Dependencies & build output =====
+# Root-level tooling only. The React app under frontend/ has its own
+# .gitignore (Vite scaffold) — keep these in sync rather than duplicating.
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+
+# ===== OS / editor noise =====
+.DS_Store
+Thumbs.db
+*.log

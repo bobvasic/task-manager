@@ -1,0 +1,24 @@
+# Security headers for the static deployment of the root-level (vanilla)
+# single-page task manager. Honored by Netlify and Cloudflare Pages when this
+# file sits in the publish directory; other hosts ignore it — on those hosts
+# the <meta> CSP in index.html remains the enforcement point (see
+# SECURITY_NOTES.md §4 for the per-host matrix).
+#
+# The CSP here is the header-only superset of the meta CSP in index.html
+# (adds frame-ancestors, form-action, upgrade-insecure-requests, which <meta>
+# CSP cannot express). It assumes the app stays self-contained: no inline
+# script/style, no remote origins, no network calls. If app.js/styles.css or
+# any new asset changes that, update this file and the meta tag together.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Never let a stale HTML shell linger: always revalidate the entry point so
+# CSP/hardening updates take effect immediately.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

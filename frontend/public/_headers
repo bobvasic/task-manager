@@ -1,0 +1,40 @@
+# Security headers for the React/Tailwind/shadcn build (frontend/).
+# Kept in frontend/public/ so `vite build` copies it verbatim into dist/,
+# which is then the publish directory for Netlify/Cloudflare Pages.
+#
+# NOTE: GitHub Pages ignores _headers. If the React app is deployed there,
+# add the equivalent <meta http-equiv="Content-Security-Policy"> tag to
+# frontend/index.html (exact tag provided in SECURITY_NOTES.md §4) and rely
+# on the hosting provider for the rest.
+#
+# The CSP is scoped to the production build. Do NOT reuse it in dev: Vite's
+# react-refresh preamble is an inline script and would be blocked.
+#
+# script-src allows one inline script by hash: the theme bootstrap in
+# frontend/index.html, which must run before React mounts to avoid a flash of
+# the wrong color scheme. If that snippet is edited, recompute the hash and
+# update it here:
+#   sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' \
+#     | openssl dgst -sha256 -binary | openssl base64
+# Never fall back to 'unsafe-inline' for scripts.
+#
+# style-src keeps 'unsafe-inline' as insurance for dynamic style injection by
+# UI primitives (React sets inline styles via CSSOM, which CSP does not
+# block); it must never be added to script-src.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-TqUgIHIuh4kuk5QaQJ0H2KQKk+OGcrv3FqcEiJoMjBY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Never let a stale HTML shell linger: always revalidate the entry point so
+# CSP/hardening updates take effect immediately. Hashed assets stay
+# long-cacheable thanks to Vite's content-hashed filenames.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Enable once the site is served over HTTPS on a real domain.
+#/*
+#  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload

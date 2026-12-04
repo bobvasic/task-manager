@@ -1,0 +1,11 @@
+# ===== Secrets =====
+# Never commit environment or secret files. This SPA needs no keys;
+# if a backend/analytics service is added later, keep its credentials
+# server-side or in CI, not in frontend env files (anything prefixed
+# VITE_ is embedded in the client bundle and is public by definition).
+.env
+.env.*
+!.env.example
+
+# Merge this file with the JS scaffold's ignore rules (node_modules,
+# dist, logs, editor files) rather than replacing them.

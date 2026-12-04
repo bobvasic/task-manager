@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Task Manager</title>
   <meta name="description" content="A minimal single-page task manager." />
+  <!--
+    Security baseline (see SECURITY_NOTES.md). The Content-Security-Policy
+    below assumes this app stays self-contained: no inline <script> or
+    <style>, no event-handler attributes (onclick=...), no inline style=""
+    attributes (use classes or CSSOM instead), no remote origins, and no
+    network calls. If any of that changes, update this policy and _headers
+    together. frame-ancestors and form-action are intentionally omitted here
+    because <meta> CSP ignores them; the full policy lives in _headers.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+  />
+  <meta name="referrer" content="no-referrer" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>

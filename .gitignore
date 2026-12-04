@@ -1,0 +1,24 @@
+# ===== Secrets & local environment =====
+# This SPA needs no credentials today; these patterns make sure secret
+# files can never be committed if a build step or backend is added later.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+*.local
+
+# ===== Dependencies & build output =====
+node_modules/
+dist/
+build/
+coverage/
+
+# ===== OS / editor noise =====
+.DS_Store
+Thumbs.db
+*.log

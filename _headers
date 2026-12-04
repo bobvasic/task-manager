@@ -1,0 +1,12 @@
+# Security headers for static hosting (Netlify, Cloudflare Pages).
+# Placed at the publish-directory root; the "/*" pattern covers every
+# route. Other hosts ignore this file — see SECURITY_NOTES.md for how the
+# same protections are enforced in the page itself.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
